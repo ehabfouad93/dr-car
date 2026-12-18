@@ -3,7 +3,7 @@ import re
 
 src = open("brand/site-redesign/src/dash.py").read()
 src = src.replace('OUT = "/home/user/dr-car/brand/site-redesign/dashboard-concept.html"',
-                  'OUT = "/home/user/dr-car/brand/site-redesign/dashboard-sidebar-v2.html"')
+                  'OUT = "/home/user/dr-car/brand/site-redesign/dashboard-concept.html"')
 ns = {}
 exec(src, ns)
 OUT = ns["OUT"]
