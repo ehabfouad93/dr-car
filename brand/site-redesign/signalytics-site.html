@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signalytics — site redesign (design mockup)</title>
+<style>
+:root{
+  --forest:#07140F; --forest2:#0C1F17; --forest3:#123026;
+  --emerald:#12B76A; --emerald-d:#0E8A50; --mint:#6CE9A6; --lime:#C6F36B;
+  --paper:#F4F8F6; --ink:#0B1A14; --muted:#5E6E66; --line:#DDE8E2; --side-ink:#9DB5AA;
+  --down:#D9480F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:"Inter Display",Inter,sans-serif;letter-spacing:-.025em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--emerald-d)}
+.eyebrow.on-dark{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--emerald);color:#fff;font-weight:600;font-size:15px;padding:13px 20px;border-radius:12px;text-decoration:none;box-shadow:0 8px 24px rgba(18,183,106,.35)}
+.btn.lime{background:var(--lime);color:var(--forest);box-shadow:0 8px 24px rgba(198,243,107,.25)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500;font-size:15px;padding:13px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.18);text-decoration:none}
+.muted{color:var(--muted)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:#07140F;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{color:#fff;font-family:"Inter Display",Inter;font-size:20px;font-weight:600;letter-spacing:-.02em;display:block;line-height:1}
+.logo small{display:block;color:var(--side-ink);font-size:9px;letter-spacing:.2em;font-weight:600;margin-top:4px}
+.links{display:flex;gap:30px}.links a{color:var(--side-ink);font-size:14px;text-decoration:none}
+.navr{display:flex;align-items:center;gap:8px}.navr .signin{color:var(--side-ink);font-size:14px;text-decoration:none;padding:10px 14px}
+.navr .btn{padding:10px 16px;font-size:14px;box-shadow:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--forest);color:#fff;padding:84px 0 110px}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 30%,#000 30%,transparent 75%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px)}
+.b1{width:620px;height:620px;background:#12B76A;opacity:.28;right:-160px;top:-220px}
+.b2{width:420px;height:420px;background:#C6F36B;opacity:.10;left:-140px;bottom:-200px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:99px;padding:6px 14px 6px 8px;font-size:13px;color:var(--side-ink)}
+.chip .dot{width:20px;height:20px;border-radius:50%;background:rgba(198,243,107,.15);display:grid;place-items:center}
+.chip .dot i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(198,243,107,.18)}
+.hero h1{font-size:60px;line-height:1.04;font-weight:600;margin:22px 0 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--mint),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;line-height:1.6;color:var(--side-ink);margin-top:22px;max-width:540px}
+.ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.under{display:flex;gap:22px;margin-top:26px;font-size:13px;color:var(--side-ink);flex-wrap:wrap}
+.under span{display:flex;align-items:center;gap:7px}.under span:before{content:"✓";color:var(--lime);font-weight:700}
+
+/* hero visual */
+.stage{position:relative;height:500px}
+.dash{position:absolute;inset:20px 0 auto 30px;background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);padding:18px;overflow:hidden}
+.dash .bar{display:flex;align-items:center;justify-content:space-between}
+.dash .bar b{font-size:14px}.dash .bar span{font-size:11px;color:var(--muted);background:var(--paper);border-radius:99px;padding:4px 10px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.kp div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kp small{display:block;font-size:11px;color:var(--muted)}.kp b{display:block;font-size:19px;margin-top:2px;font-variant-numeric:tabular-nums}.kp i{font-style:normal;font-size:11px;color:var(--emerald-d);font-weight:600}
+.area{margin-top:12px;padding-bottom:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px 6px}
+.area small{font-size:11px;color:var(--muted)}
+.mix{margin-top:12px;display:grid;gap:7px}
+.mix div{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:8px;font-size:11.5px}
+.mix .t{height:7px;border-radius:99px;background:var(--paper);overflow:hidden}.mix .t i{display:block;height:100%;border-radius:99px}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.4);padding:14px 16px}
+.f-ai{left:-34px;bottom:-6px;width:300px;border:1px solid rgba(18,183,106,.25)}
+.f-ai .h{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--emerald-d)}
+.f-ai p{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:6px}
+.f-ai .acts{display:flex;gap:6px;margin-top:10px}.f-ai .acts span{font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--emerald);color:#fff}.f-ai .acts span+span{background:var(--paper);color:var(--muted)}
+.f-rev{right:-22px;bottom:118px;width:190px;background:var(--forest2);color:#fff;border:1px solid rgba(255,255,255,.1)}
+.f-rev small{font-size:11px;color:var(--side-ink)}.f-rev b{display:block;font-size:24px;margin-top:3px}.f-rev i{font-style:normal;font-size:11px;color:var(--lime)}
+.f-src{right:24px;top:-6px;display:flex;gap:6px;padding:8px 10px;border-radius:99px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+.f-src span{font-size:11px;color:#fff;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.08)}
+.example{position:absolute;right:0;bottom:-34px;font-size:11px;color:var(--side-ink)}
+
+/* platforms */
+.plat{border-bottom:1px solid var(--line);background:#fff}
+.plat .wrap{display:flex;align-items:center;justify-content:center;gap:8px;max-width:1280px;padding:26px 32px;flex-wrap:wrap}
+.plat small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.plat span{font-size:13px;font-weight:600;color:#33433b;border:1px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap;background:var(--paper)}
+.plat span.more{background:none;border-style:dashed;color:var(--muted);font-weight:500}
+
+/* sections */
+section.s{padding:104px 0}
+.head{max-width:720px}
+.head h2{font-size:44px;line-height:1.08;font-weight:600;margin-top:12px}
+.head p{font-size:17px;line-height:1.6;color:var(--muted);margin-top:14px}
+.center{text-align:center;margin:0 auto}
+
+/* signal > insight > action */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;position:relative}
+.flow .c{min-width:0;border:1px solid var(--line);border-radius:22px;padding:28px;background:#fff;position:relative}
+.flow .n{display:flex;align-items:center;justify-content:space-between}
+.flow .n span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald-d)}
+.flow .n i{font-style:normal;font-size:13px;color:var(--muted)}
+.flow h3{font-size:24px;margin-top:14px;font-weight:600}
+.flow p{font-size:15px;line-height:1.6;color:var(--muted);margin-top:8px}
+.flow .viz{margin-top:20px;min-height:92px;flex-wrap:wrap;border-radius:14px;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:8px;padding:12px}
+.flow .c.hl{background:var(--forest);color:#fff;border-color:var(--forest)}.flow .c.hl p{color:var(--side-ink)}.flow .c.hl .n span{color:var(--lime)}.flow .c.hl .n i{color:var(--side-ink)}.flow .c.hl .viz{background:rgba(255,255,255,.06)}
+.arrow{position:absolute;top:50%;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--emerald-d);font-weight:700;z-index:2}
+.src{font-size:11px;font-weight:600;border-radius:8px;padding:6px 9px;background:#fff;border:1px solid var(--line);color:#33433b}
+.ins{width:100%;display:grid;gap:6px}.ins div{display:flex;justify-content:space-between;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.ins b{color:var(--emerald-d)}
+.act{width:100%;display:flex;flex-direction:column;gap:6px}.act div{font-size:12px;border-radius:8px;padding:7px 10px;background:rgba(198,243,107,.12);color:#E6F7D6;display:flex;justify-content:space-between}.act div b{color:var(--lime);font-weight:600}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+.cmp .c{border-radius:22px;padding:30px}
+.cmp .no{background:var(--paper);border:1px solid var(--line)}
+.cmp .yes{background:linear-gradient(160deg,#0C1F17,#07140F);color:#fff}
+.cmp h4{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.cmp .no h4{color:var(--down)}.cmp .yes h4{color:var(--lime)}
+.cmp ul{list-style:none;margin-top:18px;display:grid;gap:12px}
+.cmp li{display:flex;gap:12px;font-size:16px;line-height:1.45}
+.cmp .no li{color:var(--muted)}.cmp .no li:before{content:"✕";color:#c4c9c6;font-weight:700}
+.cmp .yes li:before{content:"✓";color:var(--lime);font-weight:700}
+
+/* bento */
+.bento-sec{background:var(--paper)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:52px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.tile .ic{width:42px;height:42px;border-radius:12px;background:var(--forest);display:grid;place-items:center}
+.tile h3{font-size:19px;margin-top:16px;font-weight:600}
+.tile p{font-size:14px;line-height:1.6;color:var(--muted);margin-top:8px}
+.span3{grid-column:span 3}.span2{grid-column:span 2}.span4{grid-column:span 4}
+.tile.dark{background:var(--forest);border-color:var(--forest);color:#fff}.tile.dark p{color:var(--side-ink)}.tile.dark .ic{background:rgba(198,243,107,.12)}
+.mini{margin-top:20px;border-radius:14px;background:var(--paper);padding:14px}
+.tile.dark .mini{background:rgba(255,255,255,.05)}
+.cols{display:flex;align-items:flex-end;gap:6px;height:84px}
+.cols i{flex:1;border-radius:4px 4px 0 0;display:block}
+.rank div{display:grid;grid-template-columns:1fr 90px 40px;gap:10px;align-items:center;font-size:12px;padding:5px 0}
+.rank .t{height:6px;border-radius:99px;background:#e6efe9}.rank .t i{display:block;height:100%;border-radius:99px;background:var(--emerald)}
+.tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:#E7F8EF;color:var(--emerald-d)}
+.eng{display:grid;grid-template-columns:1fr 1fr;gap:8px}.eng div{display:flex;justify-content:space-between;align-items:center;font-size:12px;background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px}
+.eng b{font-size:11px;color:var(--lime)}.eng b.no{color:#ff9d76}
+.tl div{display:flex;gap:10px;align-items:flex-start;font-size:12px;padding:6px 0}.tl i{width:9px;height:9px;border-radius:50%;margin-top:4px;flex:none}
+.tl span{color:var(--muted)}.tl b{font-weight:600}
+.pill{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:4px 9px;margin:0 4px 6px 0;background:#E7F8EF;color:var(--emerald-d)}
+
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}.crumbs span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 9px}.crumbs span.on{border-color:var(--emerald);color:var(--emerald-d);font-weight:600}.crumbs b{color:#9aa8a1}
+.brk{width:100%;position:relative;height:22px;border-radius:6px;background:#e6efe9;margin-top:6px;overflow:hidden}.brk i{position:absolute;inset:0 auto 0 0;background:#9BE3BF}.brk em{position:relative;font-style:normal;font-size:11px;line-height:22px;padding-left:8px}
+.heat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pg{position:relative;height:86px;border-radius:8px;background:#fff;border:1px solid var(--line);padding:8px;overflow:hidden}.pg span{display:block;height:7px;border-radius:4px;background:#e6efe9;margin-top:7px;width:80%}.pg span.s{width:45%;background:var(--emerald);opacity:.5;height:12px}
+.pg i{position:absolute;border-radius:50%;filter:blur(6px)}.pg .h1{width:34px;height:34px;background:#ff6b3d;opacity:.55;right:14px;bottom:6px}.pg .h2{width:26px;height:26px;background:#ffd23d;opacity:.6;left:18px;top:10px}.pg .h3{width:18px;height:18px;background:#12B76A;opacity:.6;left:50%;top:40%}
+.fun{display:flex;flex-direction:column;gap:6px;justify-content:center}.fun div{font-size:11px;color:#fff;background:var(--emerald);border-radius:6px;padding:5px 8px;white-space:nowrap}.fun div+div{background:#3FCB8A}.fun div+div+div{background:#9BE3BF;color:var(--ink)}
+.q{font-size:12.5px;background:var(--emerald);color:#fff;border-radius:10px 10px 2px 10px;padding:8px 11px;width:fit-content;margin-left:auto}.a{font-size:12.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px 10px 10px 2px;padding:8px 11px;margin-top:8px;line-height:1.5}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:0}.share .lnk{width:100%;font-size:12px;font-family:ui-monospace,monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:8px}.share .ok{font-size:11px;font-weight:600;color:#fff;background:var(--emerald);border-radius:99px;padding:4px 9px;margin:0 0 6px auto}
+/* AI */
+.ai-sec{background:var(--forest);color:#fff;position:relative;overflow:hidden}
+.ai-sec .blob{width:560px;height:560px;background:#12B76A;opacity:.18;left:-200px;top:-200px}
+.ai-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.ai-sec .head p{color:var(--side-ink)}
+.ai-list{list-style:none;margin-top:28px;display:grid;gap:16px}
+.ai-list li{display:flex;gap:14px}
+.ai-list .k{width:36px;height:36px;border-radius:10px;background:rgba(198,243,107,.12);display:grid;place-items:center;color:var(--lime);font-weight:700;flex:none}
+.ai-list b{display:block;font-size:16px}.ai-list span{font-size:14px;color:var(--side-ink);line-height:1.5}
+.chat{background:#0E2219;border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:22px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.chat .hd{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--side-ink);padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.msg{margin-top:16px;max-width:85%;font-size:14px;line-height:1.55;padding:12px 14px;border-radius:14px}
+.msg.me{margin-left:auto;background:var(--emerald);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{background:rgba(255,255,255,.06);color:#E3EEE8;border-bottom-left-radius:4px;max-width:100%}
+.msg.ai table{width:100%;margin-top:10px;border-collapse:collapse;font-size:12.5px}
+.msg.ai td{padding:6px 0;border-top:1px solid rgba(255,255,255,.07)}.msg.ai td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.msg.ai .g{color:var(--lime)}.msg.ai .r{color:#ff9d76}
+.ask{margin-top:16px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--side-ink)}
+.ask span{margin-left:auto;width:30px;height:30px;border-radius:9px;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-weight:700}
+
+/* audience */
+.aud{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+.aud .c{border-radius:24px;padding:34px;border:1px solid var(--line);position:relative;overflow:hidden}
+.aud .c h3{font-size:28px;font-weight:600;margin-top:12px;line-height:1.15}
+.aud ul{list-style:none;margin-top:20px;display:grid;gap:12px}
+.aud li{display:flex;gap:12px;font-size:15.5px;color:var(--muted)}
+.aud li:before{content:"";width:20px;height:20px;border-radius:6px;flex:none;background:#E7F8EF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230E8A50' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.aud .c.b{background:linear-gradient(160deg,#F1FBF5,#fff)}
+.aud .tagline{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald-d)}
+
+/* steps */
+.steps-sec{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;position:relative}
+.steps:before{content:"";position:absolute;left:8%;right:8%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--emerald) 0 8px,transparent 8px 16px);opacity:.45}
+.step{position:relative;text-align:center;padding:0 12px}
+.step .num{width:56px;height:56px;border-radius:50%;margin:0 auto;background:var(--forest);color:var(--lime);display:grid;place-items:center;font-size:20px;font-weight:700;box-shadow:0 0 0 8px var(--paper)}
+.step h3{font-size:21px;margin-top:22px;font-weight:600}
+.step p{font-size:15px;line-height:1.6;color:var(--muted);margin-top:8px}
+.step small{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;color:var(--emerald-d);background:#E7F8EF;border-radius:99px;padding:4px 10px}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.trust div{border:1px solid var(--line);border-radius:18px;padding:22px}
+.trust .ic{width:38px;height:38px;border-radius:11px;background:#E7F8EF;display:grid;place-items:center;color:var(--emerald-d);font-size:17px;font-weight:700}
+.trust b{display:block;font-size:16px;margin-top:14px}.trust span{display:block;font-size:14px;color:var(--muted);line-height:1.55;margin-top:6px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:17px;font-weight:600;cursor:pointer}
+.faq summary span{width:28px;height:28px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--emerald-d);flex:none}
+.faq p{font-size:15px;line-height:1.65;color:var(--muted);margin-top:10px;max-width:640px}
+.help{margin-top:28px;border-radius:18px;background:var(--paper);padding:22px}
+.help b{display:block;font-size:16px}.help span{display:block;color:var(--muted);font-size:14px;margin-top:6px;line-height:1.5}
+.help a{display:inline-block;margin-top:14px;color:var(--emerald-d);font-weight:600;font-size:14px;text-decoration:none}
+
+/* join */
+.join{background:var(--forest);color:#fff;position:relative;overflow:hidden}
+.join .blob{width:620px;height:620px;background:#12B76A;opacity:.22;right:-220px;bottom:-260px}
+.join .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.join h2{font-size:46px;line-height:1.06;font-weight:600;margin-top:12px}
+.join .lead{font-size:17px;color:var(--side-ink);line-height:1.6;margin-top:16px}
+.promise{list-style:none;margin-top:28px;display:grid;gap:14px}
+.promise li{display:flex;gap:12px;color:#DDEBE4;font-size:15.5px}
+.promise li:before{content:"✓";width:24px;height:24px;border-radius:7px;background:rgba(198,243,107,.14);color:var(--lime);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.who{margin-top:32px;display:flex;align-items:center;gap:14px;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;font-size:14px;color:var(--side-ink)}
+.who .av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.form{background:#fff;color:var(--ink);border-radius:24px;padding:30px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.form h3{font-size:22px;font-weight:600}.form .sub{font-size:13.5px;color:var(--muted);margin-top:4px}
+.prog{display:flex;gap:6px;margin-top:16px}.prog i{flex:1;height:4px;border-radius:99px;background:var(--line)}.prog i.on{background:var(--emerald)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.f label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.f .in{height:44px;border:1px solid var(--line);border-radius:11px;padding:0 13px;display:flex;align-items:center;font-size:14px;color:#9aa8a1;background:#fff}
+.f .in.focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(18,183,106,.12);color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg div{border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13.5px;display:flex;align-items:center;gap:10px}
+.seg div.on{border-color:var(--emerald);background:#F1FBF5;box-shadow:inset 0 0 0 1px var(--emerald)}
+.seg i{width:16px;height:16px;border-radius:50%;border:2px solid #c5d2cb;flex:none}.seg .on i{border:5px solid var(--emerald)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:7px 12px}
+.chips span.on{border-color:var(--emerald);background:#F1FBF5;color:var(--emerald-d);font-weight:600}
+.f .in.ta{height:84px;align-items:flex-start;padding-top:12px}
+.submit{margin-top:18px;height:50px;border-radius:12px;background:var(--emerald);color:#fff;font-weight:600;display:grid;place-items:center;font-size:15px;box-shadow:0 10px 24px rgba(18,183,106,.3)}
+.fine{text-align:center;font-size:12.5px;color:var(--muted);margin-top:12px}.fine a{color:var(--emerald-d);font-weight:600;text-decoration:none}
+
+/* footer */
+footer{background:#050E0A;color:var(--side-ink)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:64px 32px 40px}
+footer h5{color:#fff;font-size:13px;font-weight:600;margin-bottom:14px}
+footer a{display:block;color:var(--side-ink);font-size:14px;text-decoration:none;margin-bottom:10px}
+footer p{font-size:14px;line-height:1.6;margin-top:16px;max-width:320px}
+.foot2{border-top:1px solid rgba(255,255,255,.07)}
+.foot2 .wrap{display:flex;justify-content:space-between;padding:22px 32px;font-size:13px;grid-template-columns:none}
+
+/* phone */
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .links,.navr .signin{display:none}
+  nav.top .wrap{height:60px}
+  .hero{padding:44px 0 70px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero h1{font-size:40px}
+  .hero p.lead{font-size:16px}
+  .ctas .btn,.ctas .btn-ghost{flex:1;justify-content:center}
+  .stage{height:430px}
+  .dash{inset:20px 0 auto 0}
+  .f-ai{left:10px;right:10px;width:auto;bottom:-20px}
+  .f-rev{display:none}
+  .f-src{right:8px;top:-8px}
+  .example{bottom:-48px}
+  .plat .wrap{padding:22px 20px;gap:8px}.plat small{width:100%;text-align:center;margin:0 0 4px}
+  section.s{padding:72px 0}
+  .head h2{font-size:32px}
+  .flow,.cmp,.aud,.steps,.trust,.faq-grid,.join .wrap,.ai-grid{grid-template-columns:1fr}
+  .arrow{display:none}
+  .flow>*,.cmp>*,.aud>*,.trust>*,.bento>*{min-width:0}
+  .ins div{gap:8px}
+  .bento{grid-template-columns:1fr}.span2,.span3,.span4{grid-column:auto}
+  .steps:before{display:none}
+  .join h2{font-size:34px}
+  .g2{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Logo mark used across the page -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="mk" viewBox="0 0 64 64">
+      <g fill="none" stroke-linecap="round" stroke-width="4">
+        <path d="M18.6 18.6 A19 19 0 0 0 18.6 45.4" stroke="#6CE9A6" opacity=".75"/>
+        <path d="M45.4 18.6 A19 19 0 0 1 45.4 45.4" stroke="#6CE9A6" opacity=".75"/>
+        <path d="M24.2 24.2 A11 11 0 0 0 24.2 39.8" stroke="#C6F36B"/>
+        <path d="M39.8 24.2 A11 11 0 0 1 39.8 39.8" stroke="#C6F36B"/>
+      </g>
+      <rect x="26.4" y="32.5" width="3.4" height="5.5" rx="1.7" fill="#fff"/>
+      <rect x="30.3" y="28.8" width="3.4" height="9.2" rx="1.7" fill="#fff"/>
+      <rect x="34.2" y="25" width="3.4" height="13" rx="1.7" fill="#C6F36B"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><svg width="34" height="34"><use href="#mk"/></svg><span><b>Signalytics</b><small>BY GILDANA</small></span></a>
+    <div class="links"><a href="#">Platform</a><a href="#">AI copilot</a><a href="#">For agencies</a><a href="#">How it works</a><a href="#">FAQ</a></div>
+    <div class="navr"><a class="signin" href="#">Sign in</a><a class="btn" href="#join">Request to join</a></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <span class="chip"><span class="dot"><i></i></span>Marketing intelligence and analytics</span>
+      <h1>Every signal from your marketing. <em>One clear answer.</em></h1>
+      <p class="lead">Signalytics brings Meta, Google, TikTok, Snapchat, LinkedIn and programmatic together with your website, SEO, AI-search visibility and CRM, then tells you what you spent, what it brought and what to do next.</p>
+      <div class="ctas"><a class="btn" href="#join">Request to join →</a><a class="btn-ghost" href="#">See what’s inside</a></div>
+      <div class="under"><span>For brands and agencies</span><span>Read-only by default</span><span>Set up with you</span></div>
+    </div>
+    <div class="stage">
+      <div class="float f-src"><span>Meta</span><span>Google</span><span>TikTok</span><span>CRM</span><span>Website</span></div>
+      <div class="dash">
+        <div class="bar"><b>Overview</b><span>Last 30 days · EGP</span></div>
+        <div class="kp">
+          <div><small>Spend</small><b>2.41M</b><i>▲ 12%</i></div>
+          <div><small>Leads</small><b>2,914</b><i>▲ 18%</i></div>
+          <div><small>Revenue</small><b>9.8M</b><i>▲ 24%</i></div>
+        </div>
+        <div class="area"><small>Spend vs revenue</small>
+          <svg viewBox="0 0 400 110" width="100%" height="150" preserveAspectRatio="none">
+            <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12B76A" stop-opacity=".35"/><stop offset="1" stop-color="#12B76A" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 88 C40 80 60 84 90 70 S150 60 180 52 S240 44 270 34 S340 22 400 12 L400 110 L0 110Z" fill="url(#ga)"/>
+            <path d="M0 88 C40 80 60 84 90 70 S150 60 180 52 S240 44 270 34 S340 22 400 12" fill="none" stroke="#12B76A" stroke-width="3"/>
+            <path d="M0 96 C50 92 80 94 120 88 S200 82 240 80 S330 74 400 70" fill="none" stroke="#9DB5AA" stroke-width="2" stroke-dasharray="5 5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="float f-rev"><small>Revenue from ads</small><b>4.1×</b><i>▲ 0.6 vs last month</i></div>
+      <div class="float f-ai">
+        <div class="h"><svg width="16" height="16"><use href="#mk"/></svg>Next best action</div>
+        <p>“Lookalike 3%” spends 22% of budget at 2× your cost per lead. Move 30,000 EGP/day to “Interest: Real estate”.</p>
+        <div class="acts"><span>Review change</span><span>Later</span></div>
+      </div>
+      <div class="example">Example data</div>
+    </div>
+  </div>
+</header>
+
+<!-- PLATFORMS -->
+<div class="plat"><div class="wrap">
+  <small>Connects to</small>
+  <span>Meta</span><span>Google Ads</span><span>TikTok</span><span>Snapchat</span><span>LinkedIn</span><span>DV360</span><span>StackAdapt</span><span>Search Console</span><span class="more">+ your website and CRM</span>
+</div></div>
+
+<!-- SIGNAL > INSIGHT > ACTION -->
+<section class="s">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <span class="eyebrow">What marketing intelligence means</span>
+      <h2>From scattered signals to the next right move</h2>
+      <p>Most tools stop at a report. Signalytics joins the numbers, explains what changed, and tells you what to do about it.</p>
+    </div>
+    <div class="flow">
+      <div class="c">
+        <div class="n"><span>01 · Signal</span><i>Collect</i></div>
+        <h3>Every source, one set of numbers</h3>
+        <p>Ads, website, search and customers load automatically, in one reporting currency.</p>
+        <div class="viz"><span class="src">Meta</span><span class="src">Google</span><span class="src">TikTok</span><span class="src">Website</span><span class="src">CRM</span></div>
+      </div>
+      <div class="arrow" style="left:calc(33.33% - 18px)">→</div>
+      <div class="c">
+        <div class="n"><span>02 · Insight</span><i>Understand</i></div>
+        <h3>What really works, and why</h3>
+        <p>Interests, ads and pages ranked by real results, each number labelled with its source.</p>
+        <div class="viz"><div class="ins"><div>Interest: Real estate <b>EGP 412 / lead</b></div><div>Lookalike 3% <b>EGP 838 / lead</b></div></div></div>
+      </div>
+      <div class="arrow" style="left:calc(66.66% - 18px)">→</div>
+      <div class="c hl">
+        <div class="n"><span>03 · Action</span><i>Decide</i></div>
+        <h3>The next best move</h3>
+        <p>Daily audits flag waste, fatigue and pacing, and suggest what to change, with approval first.</p>
+        <div class="viz"><div class="act"><div>Shift budget to Real estate <b>Save 18%</b></div><div>Refresh 3 tired creatives <b>CTR −32%</b></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <div class="cmp">
+      <div class="c no">
+        <h4>Without it</h4>
+        <ul><li>Seven ad managers open in seven tabs</li><li>A spreadsheet rebuilt by hand every month</li><li>Different currencies and attribution in every report</li><li>No idea which leads became buyers</li></ul>
+      </div>
+      <div class="c yes">
+        <h4>With Signalytics</h4>
+        <ul><li>One live view of all spend and results, in your currency</li><li>Reports that update themselves, shared with a link</li><li>The ad, the interest and the page behind every lead</li><li>Revenue and buyers tied back to the campaigns that found them</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BENTO -->
+<section class="s bento-sec">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">The platform</span>
+      <h2>From the first impression to the final sale</h2>
+      <p>Ads, website, search and customers usually live in separate tools. Here they share one set of numbers.</p>
+    </div>
+    <div class="bento">
+      <div class="tile span4">
+        <div class="ic"><svg width="26" height="26"><use href="#mk"/></svg></div>
+        <h3>Every ad platform in one view</h3>
+        <p>Spend, results, cost per lead and ROAS from Meta, Google, TikTok, Snapchat, LinkedIn and programmatic, in one currency and compared with the previous period.</p>
+        <div class="mini"><div class="cols">
+          <i style="height:40%;background:#C9EEDB"></i><i style="height:55%;background:#C9EEDB"></i><i style="height:48%;background:#C9EEDB"></i><i style="height:62%;background:#9BE3BF"></i><i style="height:58%;background:#9BE3BF"></i><i style="height:72%;background:#6CE9A6"></i><i style="height:66%;background:#6CE9A6"></i><i style="height:80%;background:#3FCB8A"></i><i style="height:76%;background:#3FCB8A"></i><i style="height:88%;background:#12B76A"></i><i style="height:84%;background:#12B76A"></i><i style="height:96%;background:#0E8A50"></i>
+        </div></div>
+      </div>
+      <div class="tile span2 dark">
+        <div class="ic"><span style="color:#C6F36B;font-weight:700">✦</span></div>
+        <h3>SEO and AI-search visibility</h3>
+        <p>Whether ChatGPT, Claude, Gemini and Perplexity mention you, with AI fixes for your pages.</p>
+        <div class="mini"><div class="eng"><div>ChatGPT <b>Named</b></div><div>Claude <b>Named</b></div><div>Gemini <b class="no">Missing</b></div><div>Perplexity <b>Named</b></div></div></div>
+      </div>
+      <div class="tile span2">
+        <div class="ic"><span style="color:#C6F36B;font-weight:700">⌕</span></div>
+        <h3>Campaign drill-down</h3>
+        <p>Campaign to ad set to ad, with creative previews and breakdowns by age, country, device, placement and hour.</p>
+        <div class="mini crumbs"><span>Campaign</span><b>›</b><span>Ad set</span><b>›</b><span class="on">Ad</span>
+          <div class="brk"><i style="width:58%"></i><em>25–34 · 58%</em></div><div class="brk"><i style="width:27%"></i><em>35–44 · 27%</em></div></div>
+      </div>
+      <div class="tile span2">
+        <div class="ic"><span style="color:#C6F36B;font-weight:700">◎</span></div>
+        <h3>Which interests really work</h3>
+        <p>Every interest, audience and keyword ranked across campaigns.</p>
+        <div class="mini rank" style="padding:10px 14px">
+          <div><span>Real estate</span><span class="t"><i style="width:92%"></i></span><span class="tag">Tested</span></div>
+          <div><span>Luxury goods</span><span class="t"><i style="width:68%"></i></span><span class="tag">Measured</span></div>
+          <div><span>Travel</span><span class="t"><i style="width:41%"></i></span><span class="tag">Reported</span></div>
+        </div>
+      </div>
+      <div class="tile span2">
+        <div class="ic"><span style="color:#C6F36B;font-weight:700">▤</span></div>
+        <h3>Your website, joined to your ads</h3>
+        <p>Analytics, heatmaps, recordings and funnels, joined to ad spend by campaign.</p>
+        <div class="mini heat"><div class="pg"><i class="h1"></i><i class="h2"></i><i class="h3"></i><span></span><span></span><span class="s"></span></div><div class="fun"><div style="width:100%">Visits</div><div style="width:62%">Pricing</div><div style="width:28%">Form</div></div></div>
+      </div>
+      <div class="tile span3">
+        <div class="ic"><span style="color:#C6F36B;font-weight:700">⇄</span></div>
+        <h3>Customers and real revenue</h3>
+        <p>Leads from ads, your CRM and your website in one customer timeline. Attribution and holdout tests show which spend brings buyers, not just clicks.</p>
+        <div class="mini tl">
+          <div><i style="background:#9DB5AA"></i><span>Day 1 · Clicked <b>Meta ad “Sea view”</b></span></div>
+          <div><i style="background:#6CE9A6"></i><span>Day 2 · Filled the form on <b>/offers</b></span></div>
+          <div><i style="background:#12B76A"></i><span>Day 9 · <b>Bought a unit · 3.2M EGP</b> (from CRM)</span></div>
+        </div>
+      </div>
+      <div class="tile span3">
+        <div class="ic"><span style="color:#C6F36B;font-weight:700">◈</span></div>
+        <h3>Audiences back to the platforms</h3>
+        <p>Build audiences from stages, scores and behaviour, and keep them in sync with Meta, Google, TikTok and DV360, with consent respected and buyers excluded.</p>
+        <div class="mini"><span class="pill">Hot leads · 1,240</span><span class="pill">Visited pricing · 3,880</span><span class="pill">Buyers (excluded)</span><span class="pill">Synced to Meta ✓</span><span class="pill">Synced to Google ✓</span></div>
+      </div>
+      <div class="tile span3">
+        <div class="ic"><span style="color:#C6F36B;font-weight:700">✧</span></div>
+        <h3>AI copilot and next steps</h3>
+        <p>Ask questions about your data in plain language. Daily audits flag waste, fatigue and pacing.</p>
+        <div class="mini"><div class="q">“Why did cost per lead rise this week?”</div><div class="a">Two ad sets in Meta hit creative fatigue on Tuesday. Refreshing them should bring it back.</div></div>
+      </div>
+      <div class="tile span3">
+        <div class="ic"><span style="color:#C6F36B;font-weight:700">⎙</span></div>
+        <h3>Client reports and approvals</h3>
+        <p>Live report links with a password and expiry, ready as PDF. Launches can wait for the client’s approval.</p>
+        <div class="mini share"><span class="lnk">insights.gildana.net/s/q3-report</span><span class="pill">Password</span><span class="pill">Expires 30 Jun</span><span class="pill">PDF</span><span class="ok">Approved by client ✓</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI COPILOT -->
+<section class="s ai-sec">
+  <div class="blob"></div>
+  <div class="wrap ai-grid">
+    <div class="head">
+      <span class="eyebrow on-dark">AI copilot</span>
+      <h2>Ask your marketing anything</h2>
+      <p>Plain-language answers from your own numbers, with the reason behind every suggestion.</p>
+      <ul class="ai-list">
+        <li><span class="k">1</span><div><b>Daily audit of every account</b><span>Waste, creative fatigue and budget pacing, flagged before the month ends.</span></div></li>
+        <li><span class="k">2</span><div><b>Next best action</b><span>A concrete change for each account, with the numbers that support it.</span></div></li>
+        <li><span class="k">3</span><div><b>You stay in control</b><span>Nothing changes in your accounts without your permission and approval.</span></div></li>
+      </ul>
+    </div>
+    <div class="chat">
+      <div class="hd"><svg width="22" height="22"><use href="#mk"/></svg>Ask Signalytics<span style="margin-left:auto;font-size:11px;opacity:.7">Example data</span></div>
+      <div class="msg me">Which channel brought the cheapest buyers last month?</div>
+      <div class="msg ai">Google Search brought buyers at the lowest cost, even though Meta brought more leads.
+        <table>
+          <tr><td>Google Search</td><td class="g">EGP 9,400 / buyer</td></tr>
+          <tr><td>Meta</td><td>EGP 14,100 / buyer</td></tr>
+          <tr><td>TikTok</td><td class="r">EGP 31,800 / buyer</td></tr>
+        </table>
+        <div style="margin-top:10px;font-size:12.5px;color:#9DB5AA">Suggestion: move 15% of TikTok budget to Google Search brand terms.</div>
+      </div>
+      <div class="ask">Ask about spend, leads, buyers…<span>↑</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS / AGENCIES -->
+<section class="s">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <span class="eyebrow">Who it’s for</span>
+      <h2>Built for brands. Ready for agencies.</h2>
+    </div>
+    <div class="aud">
+      <div class="c b">
+        <span class="tagline">For brands</span>
+        <h3>Know what your marketing really returns</h3>
+        <ul><li>All channels and your website in one place</li><li>Cost per lead, per buyer and revenue by campaign</li><li>AI that points out waste before the month ends</li></ul>
+      </div>
+      <div class="c">
+        <span class="tagline">For agencies</span>
+        <h3>Run every client from one login</h3>
+        <ul><li>Each brand as a company, with its own reports and logo</li><li>Team access limited by client, company, account and section</li><li>Client approval before anything is launched</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="s steps-sec">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <span class="eyebrow">How it works</span>
+      <h2>Live in days, set up with you</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Request to join</h3><p>Tell us about your business, your platforms and what you want to see.</p><small>About a minute</small></div>
+      <div class="step"><div class="num">2</div><h3>A short call</h3><p>We look at your accounts with you and agree what goes in your dashboard.</p><small>Reply the same working day</small></div>
+      <div class="step"><div class="num">3</div><h3>Connect and go live</h3><p>Connect your ad accounts and website, or share them with Gildana. Data loads straight away.</p><small>First report ready</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="s" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Security and control</span><h2>Your accounts stay yours</h2></div>
+    <div class="trust">
+      <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Read-only by default</b><span>Nothing in your ad accounts changes unless you grant write access for a feature.</span></div>
+      <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Encrypted logins</b><span>Platform tokens are encrypted at rest and never reach the browser.</span></div>
+      <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><b>Your rules for your team</b><span>Owners, managers and viewers, each limited to what they need.</span></div>
+      <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><b>Links that expire</b><span>Shared reports are read-only, can have a password and an end date.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow">FAQ</span>
+      <h2 style="font-size:44px;line-height:1.08;margin-top:12px;font-weight:600">Questions, answered</h2>
+      <div class="help"><b>Still unsure?</b><span>Send a request and tell us what you want to see. We’ll reply the same working day.</span><a href="#join">Request to join →</a></div>
+    </div>
+    <div class="faq">
+      <details open><summary>Is this for brands or agencies?<span>−</span></summary><p>Both. A brand gets one workspace for its business. An agency adds each brand it manages as a company, gives every client their own reports, and controls exactly what each person on the team can see.</p></details>
+      <details><summary>Can Signalytics change my campaigns?<span>+</span></summary></details>
+      <details><summary>How do my ad accounts get connected?<span>+</span></summary></details>
+      <details><summary>Who can see my data?<span>+</span></summary></details>
+      <details><summary>Why a request and not a sign-up button?<span>+</span></summary></details>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="s join" id="join">
+  <div class="blob"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow on-dark">Request to join</span>
+      <h2>Tell us about your business</h2>
+      <p class="lead">We open each workspace with you: your ad accounts connected, your companies arranged and your first report ready before you’re on your own.</p>
+      <ul class="promise">
+        <li>A reply the same working day</li>
+        <li>Meta, Google, TikTok, Snapchat, LinkedIn and programmatic in one view</li>
+        <li>Website analytics, SEO and AI-search visibility included</li>
+        <li>Read-only access by default: nothing changes in your accounts</li>
+      </ul>
+      <div class="who"><span class="av"><svg width="28" height="28"><use href="#mk"/></svg></span><span>Set up by the Gildana team, the agency behind Signalytics.</span></div>
+    </div>
+    <div class="form">
+      <h3>Request to join</h3>
+      <div class="sub">Takes about a minute. Fields with * are required.</div>
+      <div class="g2">
+        <div class="f"><label>Your name *</label><div class="in focus">Mona Adel</div></div>
+        <div class="f"><label>Job title</label><div class="in">Marketing Manager, Owner…</div></div>
+        <div class="f"><label>Work email *</label><div class="in">name@company.com</div></div>
+        <div class="f"><label>WhatsApp number</label><div class="in">+20 …</div></div>
+        <div class="f"><label>Business or agency name</label><div class="in"></div></div>
+        <div class="f"><label>Website</label><div class="in">example.com</div></div>
+      </div>
+      <div class="f" style="margin-top:14px"><label>You are</label><div class="seg"><div class="on"><i></i>One business</div><div><i></i>An agency (several brands)</div></div></div>
+      <div class="g2" style="margin-top:14px;grid-template-columns:1fr">
+        <div class="f"><label>Where you advertise</label><div class="chips"><span class="on">Meta</span><span class="on">Google Ads</span><span>TikTok</span><span>Snapchat</span><span>LinkedIn</span><span>DV360</span></div></div>
+        <div class="f"><label>Monthly ad spend</label><div class="in">Choose…<span style="margin-left:auto">▾</span></div></div>
+        <div class="f"><label>What do you want to see in one place?</label><div class="in ta">e.g. we run Meta and Google for 3 brands and want one report, plus which ads bring real buyers</div></div>
+      </div>
+      <div class="submit">Send request →</div>
+      <div class="fine">A reply the same working day. Already a client? <a href="#">Sign in</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#"><svg width="34" height="34"><use href="#mk"/></svg><span><b>Signalytics</b><small>BY GILDANA</small></span></a>
+      <p>Marketing intelligence and analytics: every ad platform, your website and your customers in one dashboard.</p>
+    </div>
+    <div><h5>Platform</h5><a href="#">Ads overview</a><a href="#">Website analytics</a><a href="#">SEO and AI search</a><a href="#">Customers and revenue</a></div>
+    <div><h5>Company</h5><a href="#">Gildana</a><a href="#">Request to join</a><a href="#">Sign in</a></div>
+    <div><h5>Legal</h5><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+  <div class="foot2"><div class="wrap"><span>© 2026 Signalytics by Gildana</span><span>insights.gildana.net</span></div></div>
+</footer>
+
+</body>
+</html>
