@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Signalytics — campaigns concept (design mockup)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--forest:#0B2A1F;--forest2:#0F3427;--side-ink:#A3BDB0;--bg:#F5F6F2;--panel:#fff;--ink:#10201A;--muted:#66736C;--line:#E4E8E2;--em:#12B76A;--emd:#0E8A50;--co:#F0705A;--lime:#C6F36B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+.side{background:var(--forest);color:var(--side-ink);padding:20px 14px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}.logo b{display:block;color:#fff;font-family:"Inter Display",Inter;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1}.logo small{display:block;font-size:8.5px;letter-spacing:.22em;font-weight:600;margin-top:4px}
+.ws{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 10px;margin-bottom:12px}
+.ws .lg{width:32px;height:32px;border-radius:9px;background:#fff;display:grid;place-items:center;font-family:"Instrument Serif",serif;font-size:20px;color:var(--forest)}
+.ws b{display:block;color:#fff;font-size:13.5px}.ws small{font-size:11px}.ws .cv{margin-left:auto;font-size:11px}
+.ng{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6F8E80;padding:12px 10px 5px}
+.ni{position:relative;display:flex;align-items:center;gap:10px;font-size:13.5px;padding:7px 10px;border-radius:9px}
+.ni.on{background:rgba(198,243,107,.1);color:#fff;font-weight:500}.ni.on:before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--lime)}
+.ni.on svg{color:var(--lime)}
+.nb{margin-left:auto;background:var(--co);color:#fff;font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 7px}
+.me{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding:14px 8px 0;display:flex;align-items:center;gap:10px;font-size:12px}
+.me .av{width:32px;height:32px;border-radius:50%;background:#1E4A39;color:#fff;display:grid;place-items:center;font-weight:600}
+.me b{display:block;color:#fff;font-weight:500}.me .lang{margin-left:auto;border:1px solid rgba(255,255,255,.15);border-radius:7px;padding:3px 7px}
+main{padding:22px 30px 40px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+h1{font-family:"Inter Display",Inter;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.sub{font-size:13px;color:var(--muted);margin-top:3px}
+.acts{display:flex;gap:8px;align-items:center}
+.fresh{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-right:6px}.fresh i{width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 0 3px rgba(18,183,106,.18)}
+.b1{font-size:13px;font-weight:600;border-radius:10px;padding:9px 14px;background:var(--forest);color:#fff}.b2{font-size:13px;font-weight:600;border-radius:10px;padding:9px 14px;background:#fff;border:1px solid var(--line);display:flex;gap:6px;align-items:center}
+.filters{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.f{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;display:flex;align-items:center;gap:6px}.f b{font-weight:600}.f.on{border-color:var(--forest);background:var(--forest);color:#fff}
+.hello{margin-top:22px;background:linear-gradient(120deg,#FBF8EF,#F2F7EC);border:1px solid #E7E4D6;border-radius:18px;padding:18px 18px 18px 22px;display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:stretch}
+.hello h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1.05;letter-spacing:-.01em}
+.hello h2 em{font-style:italic;color:var(--emd)}
+.hello .hp{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.hello .hand{font-family:Caveat,cursive;font-size:20px;color:var(--emd);margin-top:10px;display:block}
+.todos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.todo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.tt{display:flex;justify-content:space-between;align-items:center}.tg{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px}.tg i{width:7px;height:7px;border-radius:50%}
+.tm{font-size:11px;color:#9AA49E}
+.todo b{font-size:14px;margin-top:10px;line-height:1.35}.todo p{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.ta{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:12px}.tb{font-size:12px;font-weight:600;color:#fff;background:var(--em);border-radius:8px;padding:6px 10px}.tl{font-size:12px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px 8px}
+.kt{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.kt em{font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:2px 7px}.up{background:#E3F7EC;color:#0E8A50}.down{background:#FDECE8;color:#B4432F}.flat{background:#EEF1EE;color:#55625B}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums}.kv small{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.ch{display:flex;justify-content:space-between;align-items:center}.ch h3{font-size:14.5px;font-weight:600}.ch .sw{display:flex;background:var(--bg);border-radius:8px;padding:3px}.ch .sw span{font-size:12px;padding:4px 10px;border-radius:6px;color:var(--muted)}.ch .sw span.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:10px}.lgd span{display:flex;align-items:center;gap:6px}.lgd i{width:9px;height:9px;border-radius:3px}
+.trend{position:relative;margin-top:14px;height:210px;border-bottom:1px solid var(--line)}
+.grid-l{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 51px,#EEF1EC 51px 52px)}
+.bars{position:absolute;inset:0 0 0 0;display:flex;align-items:flex-end;gap:5px;padding:0 2px}
+.sb{flex:1;display:flex;flex-direction:column-reverse;border-radius:3px 3px 0 0;overflow:hidden}.sb i{display:block}
+.cvl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ann{position:absolute;font-family:Caveat,cursive;font-size:19px;color:#9A6A0C;line-height:1.05}
+.xl{display:flex;justify-content:space-between;font-size:11px;color:#9AA49E;margin-top:6px}
+.donut{width:170px;height:170px;border-radius:50%;margin:16px auto 6px;position:relative;background:conic-gradient(#12B76A 0% 46%,#0E9384 46% 77%,#2ED3B7 77% 88%,#3B9EEB 88% 95%,#8ACB1F 95% 97%,#F3B547 97% 100%)}
+.donut div{position:absolute;inset:30px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.donut b{font-size:22px;letter-spacing:-.02em}.donut small{font-size:11px;color:var(--muted)}
+.dl{display:grid;gap:7px;margin-top:10px}.dl div{display:grid;grid-template-columns:10px 1fr auto 40px;gap:10px;align-items:center;font-size:12.5px}.dl i{width:10px;height:10px;border-radius:3px}.dl b{font-variant-numeric:tabular-nums}.dl em{font-style:normal;color:var(--muted);text-align:right}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A958F;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px 10px;border-bottom:1px solid #F0F2EE;vertical-align:middle}tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}
+.pd{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:9px;vertical-align:-1px}
+.sh{display:inline-block;width:110px;height:7px;border-radius:99px;background:#EEF1EC;overflow:hidden;vertical-align:middle;margin-right:8px}.sh i{display:block;height:100%;border-radius:99px}
+td small{color:var(--muted);font-size:12px}
+td em{font-style:normal;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px}
+.cn{display:block;font-weight:600}td .cn+small{display:block;margin-top:2px}
+.st{font-size:11.5px;font-weight:600;border-radius:99px;padding:3px 9px}
+.cpl{display:flex;align-items:center;gap:8px;justify-content:flex-end}.cpl span{font-variant-numeric:tabular-nums;width:48px;text-align:right}.cpl div{width:70px;height:6px;border-radius:99px;background:#EEF1EC;overflow:hidden}.cpl i{display:block;height:100%;border-radius:99px}
+.two{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.ex{text-align:right;font-size:11px;color:#9AA49E;margin-top:12px}
+
+body{grid-template-columns:288px 1fr!important}
+.side2{margin:14px 0 14px 14px;background:#FFFFFF;border:1px solid #E4E8E2;border-radius:22px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(16,32,26,.04),0 12px 32px -18px rgba(16,32,26,.18);position:sticky;top:14px;align-self:start;height:calc(100vh - 28px);overflow:hidden}
+.side2:before{content:"";position:absolute;inset:0 0 auto 0;height:150px;background:radial-gradient(120% 90% at 0% 0%,#EAF7EE 0%,rgba(255,255,255,0) 70%);pointer-events:none}
+.side2>*{position:relative}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 4px 6px}
+.brand b{display:block;font-family:"Inter Display",Inter;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.brand small{display:block;font-family:Caveat,cursive;font-size:15px;color:#0E8A50;line-height:1;margin-top:2px}
+.col{margin-left:auto;color:#8A958F;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;border:1px solid #E9EDE7}
+.client{display:flex;align-items:center;gap:10px;background:#F5F6F2;border-radius:14px;padding:9px 10px}
+.cl{width:34px;height:34px;border-radius:10px;background:#0B2A1F;color:#C6F36B;display:grid;place-items:center;font-family:"Instrument Serif",serif;font-size:21px}
+.cm b{display:block;font-size:14px}.cm small{display:flex;align-items:center;gap:3px;font-size:11px;color:#66736C;margin-top:3px}
+.cm small i{width:8px;height:8px;border-radius:50%;margin-right:0}
+.cm small i:last-of-type{margin-right:5px}
+.sw2{margin-left:auto;color:#8A958F}
+.ask{display:flex;align-items:center;gap:9px;border:1.5px solid #CDEBD9;background:linear-gradient(180deg,#F6FCF8,#FFFFFF);border-radius:12px;padding:10px 11px;font-size:13px;color:#66736C}
+.ask kbd{margin-left:auto;font-family:Inter;font-size:10.5px;border:1px solid #E1E6DF;border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:#66736C;background:#fff}
+.today{display:flex;align-items:center;gap:11px;background:#0B2A1F;color:#fff;border-radius:16px;padding:10px 12px}
+.ring{position:relative;width:40px;height:40px}.today .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px}
+.ring circle:first-child{stroke:rgba(255,255,255,.14)}
+.today>div b{display:block;font-size:14px}.today small{font-size:11.5px;color:#A3BDB0}
+.go{margin-left:auto;width:28px;height:28px;border-radius:50%;background:#C6F36B;color:#0B2A1F;display:grid;place-items:center;font-weight:700}
+nav{display:flex;flex-direction:column;gap:1px;margin-top:2px}
+.grp{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9AA49E;padding:12px 8px 5px}
+.si{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#33413A;padding:7px 8px;border-radius:10px}
+.si svg{color:#7D8A83;flex:none}
+.si.on{background:#EAF6EE;color:#0B2A1F;font-weight:600;box-shadow:inset 0 0 0 1px #D3ECDD}
+.si.on svg{color:#0E8A50}
+.si.on:after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 3px rgba(18,183,106,.18)}
+.ct{margin-left:auto;font-size:11px;color:#66736C;background:#F1F3EF;border-radius:99px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.sig{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11px;color:#66736C}.sig i{width:7px;height:7px;border-radius:50%}
+.sg{margin-left:auto;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px}.up2{background:#E3F7EC;color:#0E8A50}
+.pace{margin-left:auto;width:44px;height:5px;border-radius:99px;background:#EEF1EC;overflow:hidden}.pace i{display:block;height:100%;background:linear-gradient(90deg,#12B76A,#2ED3B7);border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 6px}
+.chip{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#33413A;border:1px solid #E4E8E2;border-radius:99px;padding:5px 10px}.chip i{width:8px;height:8px;border-radius:3px}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px}
+.sync{display:flex;align-items:center;gap:10px;background:#F5F6F2;border-radius:12px;padding:9px 11px}
+.sync b{display:block;font-size:12.5px}.sync small{font-size:11px;color:#66736C}
+.pulse{width:9px;height:9px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 4px rgba(18,183,106,.16),0 0 0 8px rgba(18,183,106,.07)}
+.setrow{display:flex;gap:6px}
+.sb2{width:36px;height:34px;border-radius:10px;border:1px solid #E4E8E2;display:grid;place-items:center;color:#66736C}
+.lang2{margin-left:auto;height:34px;padding:0 12px;border-radius:10px;background:#0B2A1F;color:#fff;display:grid;place-items:center;font-size:14px}
+.me2{display:flex;align-items:center;gap:10px;border-top:1px solid #EEF1EC;padding-top:12px;position:relative}
+.av2{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#C6F36B,#12B76A);color:#0B2A1F;display:grid;place-items:center;font-weight:700}
+.me2 b{display:block;font-size:13px}.me2 small{font-size:11px;color:#66736C}
+.hand2{position:absolute;right:-2px;top:-12px;font-family:Caveat,cursive;font-size:15px;color:#0E8A50;transform:rotate(-4deg)}
+
+.cgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:20px}
+.hint{font-size:12.5px;color:var(--muted);margin:4px 0 6px}
+.side-cards{display:flex;flex-direction:column;gap:10px}
+.mini{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mini .mk{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800}
+.mini.win .mk{background:#E3F7EC;color:#0E8A50}.mini.bad .mk{background:#FDECE8;color:#B4432F}.mini.wat .mk{background:#FDF2DC;color:#9A6A0C}
+.mini b{font-size:13.5px;display:block}.mini p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.lk{display:inline-block;font-size:12.5px;font-weight:600;color:#0E8A50;margin-top:6px}
+.note{font-family:Caveat,cursive;font-size:21px;color:#0B2A1F;background:#FFF7D6;border-radius:4px;padding:10px 14px;transform:rotate(-1.2deg);box-shadow:0 8px 18px -12px rgba(0,0,0,.35);align-self:flex-start;margin:2px 0 0 10px}
+.note span{display:block;font-size:16px;color:#9A6A0C}
+.tablecard{margin-top:14px;padding:0;overflow:hidden;position:relative}
+.tabs{display:flex;align-items:center;gap:4px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tb2{font-size:13px;color:var(--muted);padding:7px 11px;border-radius:9px;display:flex;gap:7px;align-items:center}
+.tb2 em{font-style:normal;font-size:11px;background:#F1F3EF;border-radius:99px;padding:0 7px;color:#55625B}.tb2 em.r{background:#FDECE8;color:#B4432F;font-weight:700}
+.tb2.on{background:#0B2A1F;color:#fff;font-weight:600}.tb2.on em{background:rgba(255,255,255,.15);color:#fff}
+.tabs .sp{flex:1}.srch{font-size:12.5px;color:#9AA49E;border:1px solid var(--line);border-radius:99px;padding:7px 14px;width:200px;margin-right:4px}
+.tabs .f{font-size:12px;padding:6px 11px}
+.ct2{margin:0;font-size:13px}.ct2 th{background:#FAFBF9;padding:10px 10px}.ct2 td{padding:11px 10px;border-bottom:1px solid #F0F2EE}
+.ct2 tr.sel td{background:#F3FAF5}
+.cb{width:34px;padding-left:16px!important}.box{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:5px;border:1.5px solid #C9D1CB;font-size:11px;color:#fff;font-weight:800}.box.on{background:#12B76A;border-color:#12B76A}
+.nm b{display:block;font-size:13.5px}.nm small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin-top:2px}.nm small i{width:8px;height:8px;border-radius:50%}
+.tgs{display:flex;gap:5px;margin-top:5px}.tg2{font-size:10.5px;font-weight:600;border-radius:6px;padding:1px 7px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff)}
+.st2{font-size:11.5px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}.ob{display:block;font-size:11.5px;color:var(--muted);margin-top:5px}
+.pc{width:70px;height:5px;border-radius:99px;background:#EEF1EC;overflow:hidden;margin:5px 0 3px auto}.pc i{display:block;height:100%;border-radius:99px}
+.pt{font-size:11px;color:var(--muted);white-space:nowrap}
+.cplc{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.cplc div{position:relative;width:76px;height:6px;border-radius:99px;background:#EEF1EC}.cplc i{display:block;height:100%;border-radius:99px}
+.cplc em{position:absolute;top:-3px;width:2px;height:12px;background:#10201A;border-radius:2px}
+.vd{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px 4px 5px}
+.vd b{width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:11px}
+.tfoot{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 70px;font-size:12.5px;color:var(--muted)}
+.pg{display:flex;gap:4px}.pg>*{width:28px;height:28px;border-radius:8px;display:grid;place-items:center}.pg b{background:#0B2A1F;color:#fff}
+.bulk{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#0B2A1F;color:#fff;border-radius:16px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 18px 40px -16px rgba(11,42,31,.6)}
+.bulk b{margin-right:8px}.bb{border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 11px;color:#DDE8E2}.bb.ai{background:#C6F36B;color:#0B2A1F;font-weight:600;border-color:#C6F36B}
+.bulk .x{width:28px;height:28px;display:grid;place-items:center;color:#A3BDB0}
+.tagcard{margin-top:14px}.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tagbig{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border-radius:12px;padding:8px 12px;background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff)}
+.tagbig i{width:10px;height:10px;border-radius:3px;background:var(--c)}.tagbig small{font-weight:400;color:var(--muted);font-size:12px}
+.addtag{font-size:13px;color:#0E8A50;font-weight:600;border:1.5px dashed #A8DDBF;border-radius:12px;padding:8px 14px}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs><symbol id="mk2" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#0B2A1F"/>
+  <g fill="none" stroke-linecap="round" stroke-width="4"><path d="M18.6 18.6 A19 19 0 0 0 18.6 45.4" stroke="#6CE9A6" opacity=".75"/><path d="M45.4 18.6 A19 19 0 0 1 45.4 45.4" stroke="#6CE9A6" opacity=".75"/><path d="M24.2 24.2 A11 11 0 0 0 24.2 39.8" stroke="#C6F36B"/><path d="M39.8 24.2 A11 11 0 0 1 39.8 39.8" stroke="#C6F36B"/></g>
+  <rect x="26.4" y="32.5" width="3.4" height="5.5" rx="1.7" fill="#fff"/><rect x="30.3" y="28.8" width="3.4" height="9.2" rx="1.7" fill="#fff"/><rect x="34.2" y="25" width="3.4" height="13" rx="1.7" fill="#C6F36B"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="mk" viewBox="0 0 64 64">
+  <g fill="none" stroke-linecap="round" stroke-width="4"><path d="M18.6 18.6 A19 19 0 0 0 18.6 45.4" stroke="#6CE9A6" opacity=".75"/><path d="M45.4 18.6 A19 19 0 0 1 45.4 45.4" stroke="#6CE9A6" opacity=".75"/><path d="M24.2 24.2 A11 11 0 0 0 24.2 39.8" stroke="#C6F36B"/><path d="M39.8 24.2 A11 11 0 0 1 39.8 39.8" stroke="#C6F36B"/></g>
+  <rect x="26.4" y="32.5" width="3.4" height="5.5" rx="1.7" fill="#fff"/><rect x="30.3" y="28.8" width="3.4" height="9.2" rx="1.7" fill="#fff"/><rect x="34.2" y="25" width="3.4" height="13" rx="1.7" fill="#C6F36B"/></symbol></defs></svg>
+
+<aside class="side2">
+  <div class="brand"><svg width="30" height="30"><use href="#mk2"/></svg><span><b>Signalytics</b><small>by Gildana</small></span>
+    <span class="col"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></span></div>
+
+  <div class="client">
+    <span class="cl">N</span>
+    <span class="cm"><b>Nile Homes</b><small><i style="background:#12B76A" title="Meta"></i><i style="background:#0E9384" title="Google"></i><i style="background:#2ED3B7" title="TikTok"></i><i style="background:#3B9EEB" title="LinkedIn"></i><i style="background:#8ACB1F" title="Snap"></i><i style="background:#F3B547" title="DV360"></i> 8 accounts</small></span>
+    <span class="sw2"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></span>
+  </div>
+
+  <div class="ask"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0E8A50" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>
+    <span>Search or ask anything…</span><kbd>⌘K</kbd></div>
+
+  <div class="today">
+    <div class="ring"><svg viewBox="0 0 36 36" width="40" height="40"><circle cx="18" cy="18" r="15" fill="none" stroke="#E2EADF" stroke-width="4"/>
+      <circle cx="18" cy="18" r="15" fill="none" stroke="#12B76A" stroke-width="4" stroke-linecap="round" stroke-dasharray="31.4 94.2" transform="rotate(-90 18 18)"/></svg><b>1/3</b></div>
+    <div><b>Today</b><small>2 things left · ~10 min</small></div>
+    <span class="go">→</span>
+  </div>
+
+  <nav>
+    <div class="grp">Analyse</div>
+    <div class="si"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="4" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></div>
+    <div class="si"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/></svg><span>Performance</span><span class="sg up2">+16%</span></div>
+    <div class="si on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><span>Campaigns</span><span class="ct">42</span></div>
+    <div class="si"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Creatives</span><span class="sig"><i style="background:#F3B547"></i>2 tired</span></div>
+    <div class="si"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v2M12 16v2"/></svg><span>Spend</span><span class="pace"><i style="width:68%"></i></span></div>
+
+    <div class="grp">Customers</div>
+    <div class="si"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><span>Audiences</span><span class="ct">12</span></div>
+    <div class="si"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg><span>Customers</span><span class="sig"><i style="background:#3B9EEB"></i>+38 new</span></div>
+    <div class="si"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="7" width="3" height="11"/><rect x="16" y="4" width="3" height="14"/></svg><span>Revenue</span></div>
+
+    <div class="grp">Channels</div>
+    <div class="chips"><span class="chip"><i style="background:#0E9384"></i>Google</span><span class="chip"><i style="background:#F3B547"></i>Programmatic</span><span class="chip"><i style="background:#3B9EEB"></i>Websites</span></div>
+
+    <div class="grp">Share</div>
+    <div class="si"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Reports</span><span class="sig"><i style="background:#12B76A"></i>1 approved</span></div>
+  </nav>
+
+  <div class="foot">
+    <div class="sync"><span class="pulse"></span><span><b>All 8 accounts synced</b><small>12 min ago · next at 10:00</small></span></div>
+    <div class="setrow">
+      <span class="sb2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><span class="sb2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></span><span class="sb2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="sb2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+      <span class="lang2">ع</span>
+    </div>
+    <div class="me2"><span class="av2">M</span><span><b>Marketing team</b><small>Owner · Nile Homes</small></span>
+</div>
+  </div>
+</aside>
+
+<main>
+  <div class="top">
+    <div><h1>Campaigns</h1><div class="sub">42 campaigns · 1 May → 30 May 2026 · EGP</div></div>
+    <div class="acts"><span class="fresh"><i></i>Updated 12 min ago</span><span class="b2">Download CSV</span><span class="b1">+ New campaign</span></div>
+  </div>
+  <div class="filters">
+    <span class="f on"><b>Last 30 days</b> ⌄</span><span class="f">All platforms ⌄</span><span class="f">All companies ⌄</span><span class="f">8 ad accounts ⌄</span><span class="f">Tag: any ⌄</span>
+  </div>
+
+  <div class="cgrid">
+    <div class="card">
+      <div class="ch"><h3>Where your money goes</h3><span class="lgd" style="margin:0"><span><i style="background:#12B76A"></i>Meta</span><span><i style="background:#0E9384"></i>Google Ads</span><span><i style="background:#2ED3B7"></i>TikTok</span><span><i style="background:#3B9EEB"></i>LinkedIn</span></span></div>
+      <p class="hint">Each circle is a campaign. Bigger means more leads. Above the line, leads cost less than your average.</p>
+      <svg viewBox="0 0 760 340" width="100%" style="display:block">
+  <rect x="361" y="10" width="389" height="93" rx="10" fill="#EAF7EE"/>
+  <rect x="361" y="103" width="389" height="207" rx="10" fill="#FDF0EC"/>
+  <line x1="40" x2="750" y1="103" y2="103" stroke="#9AA49E" stroke-dasharray="4 4"/>
+  <text x="50" y="119" font-size="10.5" fill="#66736C">average 827 EGP per lead</text>
+  <text x="373" y="30" font-size="11" fill="#0E8A50" font-weight="700">SCALE · cheap leads, big budget</text>
+  <text x="371" y="300" font-size="11" fill="#B4432F" font-weight="700">FIX OR CUT · costly leads, big budget</text>
+  <line x1="40" x2="40" y1="10" y2="310" stroke="#E4E8E2"/><line x1="40" x2="750" y1="310" y2="310" stroke="#E4E8E2"/>
+  <text x="40" y="328" font-size="10.5" fill="#9AA49E">less spend</text><text x="750" y="328" font-size="10.5" fill="#9AA49E" text-anchor="end">more spend →</text>
+  <text x="30" y="22" font-size="10.5" fill="#9AA49E" text-anchor="end" transform="rotate(-90 30 22)">← cheaper leads</text>
+  <circle cx="641" cy="59" r="20.4" fill="#12B76A" fill-opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="460" cy="81" r="17.0" fill="#0E9384" fill-opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="377" cy="264" r="12.5" fill="#12B76A" fill-opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="297" cy="102" r="14.0" fill="#2ED3B7" fill-opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="286" cy="283" r="11.4" fill="#3B9EEB" fill-opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="247" cy="89" r="13.5" fill="#0E9384" fill-opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="216" cy="43" r="14.4" fill="#12B76A" fill-opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="133" cy="156" r="10.2" fill="#12B76A" fill-opacity=".85" stroke="#fff" stroke-width="2"/>
+  <text x="640.8333333333333" y="93.05333333333333" font-size="11.5" fill="#33413A" text-anchor="middle" font-weight="600">Sea View</text><text x="440.0" y="85.47999999999999" font-size="11.5" fill="#33413A" text-anchor="end" font-weight="600">Brand search</text><text x="392.875" y="267.9866666666667" font-size="11.5" fill="#33413A" text-anchor="start" font-weight="600">Lookalike 3%</text><text x="202.45833333333331" y="47.00666666666667" font-size="11.5" fill="#33413A" text-anchor="end" font-weight="600">Ramadan</text>
+</svg>
+    </div>
+    <div class="side-cards">
+      <div class="mini win"><span class="mk">↑</span><div><b>3 campaigns bring 54% of your leads</b><p>Sea View, Brand search and Ramadan. All three have budget room to grow.</p><span class="lk">Show them →</span></div></div>
+      <div class="mini bad"><span class="mk">!</span><div><b>Lookalike 3% costs 2× your average lead</b><p>231K EGP this month for 139 leads. Moving half to Sea View would add about 190 leads.</p><span class="lk">Review change →</span></div></div>
+      <div class="mini wat"><span class="mk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Brand search is 18% ahead of plan</b><p>It will run out on 26 May at this pace.</p><span class="lk">Adjust budget →</span></div></div>
+      <div class="note">“We look at this page together every Sunday.”<span>your Gildana analyst</span></div>
+    </div>
+  </div>
+
+  <div class="card tablecard">
+    <div class="tabs">
+      <span class="tb2 on">All <em>42</em></span><span class="tb2">Active <em>31</em></span><span class="tb2">Learning <em>4</em></span><span class="tb2">Needs review <em class="r">3</em></span><span class="tb2">Paused <em>4</em></span>
+      <span class="sp"></span>
+      <span class="srch">⌕ Find a campaign</span><span class="f">Group by: none ⌄</span><span class="f">Columns ⌄</span>
+    </div>
+    <table class="ct2">
+      <tr><th class="cb"><span class="box"></span></th><th>Campaign</th><th>Status</th><th class="num">Spend ↓</th><th class="num">Impr.</th><th class="num">Clicks</th><th class="num">CTR</th><th class="num">Leads</th><th class="num">Cost / lead</th><th class="num">ROAS</th><th>8 weeks</th><th>Verdict</th></tr>
+      <tr class="">
+      <td class="cb"><span class="box"></span></td>
+      <td class="nm"><b>Sea View Residences · Leads</b><small><i style="background:#12B76A"></i>Meta · Nile Homes Coast</small><div class="tgs"><span class="tg2" style="--c:#12B76A">Sea View</span></div></td>
+      <td><span class="st2" style="background:#E3F7EC;color:#0E8A50">Active</span><small class="ob">Leads</small></td>
+      <td class="num"><b>412K</b><div class="pc"><i style="width:92%;background:#12B76A"></i></div><small class="pt">92% of plan</small></td>
+      <td class="num">3.1M</td><td class="num">38.4K</td><td class="num">1.24%</td><td class="num"><b>684</b></td>
+      <td class="num"><div class="cplc"><span>602</span><div><i style="width:33%;background:#12B76A"></i><em style="left:45%"></em></div></div></td>
+      <td class="num"><b>5.1×</b></td>
+      <td style="width:96px"><svg viewBox="0 0 90 26" width="100%" height="26" preserveAspectRatio="none"><path d="M0.0 23.0 L12.9 19.4 L25.7 19.4 L38.6 15.8 L51.4 12.2 L64.3 12.2 L77.1 8.6 L90.0 5.0" fill="none" stroke="#12B76A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+      <td><span class="vd" style="background:#E3F7EC;color:#0E8A50"><b>↑</b>Scale</span></td>
+    </tr><tr class="">
+      <td class="cb"><span class="box"></span></td>
+      <td class="nm"><b>Brand search · Arabic + English</b><small><i style="background:#0E9384"></i>Google Ads · Nile Homes</small><div class="tgs"><span class="tg2" style="--c:#0E9384">Brand</span></div></td>
+      <td><span class="st2" style="background:#E3F7EC;color:#0E8A50">Active</span><small class="ob">Sales</small></td>
+      <td class="num"><b>288K</b><div class="pc"><i style="width:100%;background:#F0705A"></i></div><small class="pt">118% of plan</small></td>
+      <td class="num">1.2M</td><td class="num">61.0K</td><td class="num">5.08%</td><td class="num"><b>401</b></td>
+      <td class="num"><div class="cplc"><span>718</span><div><i style="width:39%;background:#12B76A"></i><em style="left:45%"></em></div></div></td>
+      <td class="num"><b>6.3×</b></td>
+      <td style="width:96px"><svg viewBox="0 0 90 26" width="100%" height="26" preserveAspectRatio="none"><path d="M0.0 23.0 L12.9 23.0 L25.7 17.0 L38.6 17.0 L51.4 11.0 L64.3 11.0 L77.1 11.0 L90.0 5.0" fill="none" stroke="#0E9384" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+      <td><span class="vd" style="background:#E3F7EC;color:#0E8A50"><b>↑</b>Scale</span></td>
+    </tr><tr class="sel">
+      <td class="cb"><span class="box on">✓</span></td>
+      <td class="nm"><b>Lookalike 3% · Prospecting</b><small><i style="background:#12B76A"></i>Meta · Nile Homes Coast</small><div class="tgs"><span class="tg2" style="--c:#12B76A">Sea View</span></div></td>
+      <td><span class="st2" style="background:#FDF2DC;color:#9A6A0C">Review</span><small class="ob">Leads</small></td>
+      <td class="num"><b>231K</b><div class="pc"><i style="width:100%;background:#12B76A"></i></div><small class="pt">100% of plan</small></td>
+      <td class="num">2.6M</td><td class="num">19.2K</td><td class="num">0.74%</td><td class="num"><b>139</b></td>
+      <td class="num"><div class="cplc"><span>1,662</span><div><i style="width:91%;background:#F0705A"></i><em style="left:45%"></em></div></div></td>
+      <td class="num"><b>1.4×</b></td>
+      <td style="width:96px"><svg viewBox="0 0 90 26" width="100%" height="26" preserveAspectRatio="none"><path d="M0.0 5.0 L12.9 5.0 L25.7 11.0 L38.6 11.0 L51.4 17.0 L64.3 17.0 L77.1 23.0 L90.0 23.0" fill="none" stroke="#12B76A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+      <td><span class="vd" style="background:#FDECE8;color:#B4432F"><b>!</b>Fix</span></td>
+    </tr><tr class="">
+      <td class="cb"><span class="box"></span></td>
+      <td class="nm"><b>Short video · Launch teaser</b><small><i style="background:#2ED3B7"></i>TikTok · Nile Homes City</small><div class="tgs"><span class="tg2" style="--c:#2ED3B7">Launch</span></div></td>
+      <td><span class="st2" style="background:#E3F7EC;color:#0E8A50">Active</span><small class="ob">Awareness</small></td>
+      <td class="num"><b>176K</b><div class="pc"><i style="width:85%;background:#12B76A"></i></div><small class="pt">85% of plan</small></td>
+      <td class="num">4.4M</td><td class="num">22.9K</td><td class="num">0.52%</td><td class="num"><b>214</b></td>
+      <td class="num"><div class="cplc"><span>822</span><div><i style="width:45%;background:#12B76A"></i><em style="left:45%"></em></div></div></td>
+      <td class="num"><b>2.3×</b></td>
+      <td style="width:96px"><svg viewBox="0 0 90 26" width="100%" height="26" preserveAspectRatio="none"><path d="M0.0 23.0 L12.9 23.0 L25.7 17.0 L38.6 17.0 L51.4 11.0 L64.3 11.0 L77.1 11.0 L90.0 5.0" fill="none" stroke="#2ED3B7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+      <td><span class="vd" style="background:#EEF1EE;color:#55625B"><b>→</b>Keep</span></td>
+    </tr><tr class="">
+      <td class="cb"><span class="box"></span></td>
+      <td class="nm"><b>Decision makers · Offices</b><small><i style="background:#3B9EEB"></i>LinkedIn · Nile Business Parks</small><div class="tgs"><span class="tg2" style="--c:#3B9EEB">Offices</span></div></td>
+      <td><span class="st2" style="background:#E3F7EC;color:#0E8A50">Active</span><small class="ob">Leads</small></td>
+      <td class="num"><b>169K</b><div class="pc"><i style="width:96%;background:#12B76A"></i></div><small class="pt">96% of plan</small></td>
+      <td class="num">610K</td><td class="num">4.1K</td><td class="num">0.67%</td><td class="num"><b>96</b></td>
+      <td class="num"><div class="cplc"><span>1,760</span><div><i style="width:97%;background:#F0705A"></i><em style="left:45%"></em></div></div></td>
+      <td class="num"><b>3.2×</b></td>
+      <td style="width:96px"><svg viewBox="0 0 90 26" width="100%" height="26" preserveAspectRatio="none"><path d="M0.0 23.0 L12.9 23.0 L25.7 23.0 L38.6 14.0 L51.4 14.0 L64.3 14.0 L77.1 14.0 L90.0 5.0" fill="none" stroke="#3B9EEB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+      <td><span class="vd" style="background:#FDF2DC;color:#9A6A0C"><b><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></b>Watch</span></td>
+    </tr><tr class="">
+      <td class="cb"><span class="box"></span></td>
+      <td class="nm"><b>Performance Max · Units</b><small><i style="background:#0E9384"></i>Google Ads · Nile Homes City</small><div class="tgs"><span class="tg2" style="--c:#2ED3B7">Launch</span></div></td>
+      <td><span class="st2" style="background:#E4F1FC;color:#1F6FB0">Learning</span><small class="ob">Sales</small></td>
+      <td class="num"><b>142K</b><div class="pc"><i style="width:71%;background:#B6C2BB"></i></div><small class="pt">71% of plan</small></td>
+      <td class="num">2.0M</td><td class="num">17.3K</td><td class="num">0.86%</td><td class="num"><b>188</b></td>
+      <td class="num"><div class="cplc"><span>755</span><div><i style="width:41%;background:#12B76A"></i><em style="left:45%"></em></div></div></td>
+      <td class="num"><b>4.0×</b></td>
+      <td style="width:96px"><svg viewBox="0 0 90 26" width="100%" height="26" preserveAspectRatio="none"><path d="M0.0 23.0 L12.9 18.5 L25.7 18.5 L38.6 14.0 L51.4 14.0 L64.3 9.5 L77.1 5.0 L90.0 5.0" fill="none" stroke="#0E9384" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+      <td><span class="vd" style="background:#EEF1EE;color:#55625B"><b>→</b>Keep</span></td>
+    </tr><tr class="">
+      <td class="cb"><span class="box"></span></td>
+      <td class="nm"><b>Ramadan offer · Retargeting</b><small><i style="background:#12B76A"></i>Meta · Nile Homes</small><div class="tgs"><span class="tg2" style="--c:#F3B547">Ramadan</span></div></td>
+      <td><span class="st2" style="background:#E3F7EC;color:#0E8A50">Active</span><small class="ob">Sales</small></td>
+      <td class="num"><b>121K</b><div class="pc"><i style="width:88%;background:#12B76A"></i></div><small class="pt">88% of plan</small></td>
+      <td class="num">940K</td><td class="num">14.8K</td><td class="num">1.57%</td><td class="num"><b>233</b></td>
+      <td class="num"><div class="cplc"><span>519</span><div><i style="width:29%;background:#12B76A"></i><em style="left:45%"></em></div></div></td>
+      <td class="num"><b>5.8×</b></td>
+      <td style="width:96px"><svg viewBox="0 0 90 26" width="100%" height="26" preserveAspectRatio="none"><path d="M0.0 23.0 L12.9 23.0 L25.7 18.5 L38.6 14.0 L51.4 14.0 L64.3 9.5 L77.1 5.0 L90.0 5.0" fill="none" stroke="#12B76A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+      <td><span class="vd" style="background:#E3F7EC;color:#0E8A50"><b>↑</b>Scale</span></td>
+    </tr><tr class="sel">
+      <td class="cb"><span class="box on">✓</span></td>
+      <td class="nm"><b>Sea view · Carousel test</b><small><i style="background:#12B76A"></i>Meta · Nile Homes Coast</small><div class="tgs"><span class="tg2" style="--c:#12B76A">Sea View</span></div></td>
+      <td><span class="st2" style="background:#EEF1EE;color:#66736C">Paused</span><small class="ob">Leads</small></td>
+      <td class="num"><b>64K</b><div class="pc"><i style="width:0%;background:#B6C2BB"></i></div><small class="pt">paused</small></td>
+      <td class="num">720K</td><td class="num">5.2K</td><td class="num">0.72%</td><td class="num"><b>58</b></td>
+      <td class="num"><div class="cplc"><span>1,103</span><div><i style="width:61%;background:#F3B547"></i><em style="left:45%"></em></div></div></td>
+      <td class="num"><b>1.9×</b></td>
+      <td style="width:96px"><svg viewBox="0 0 90 26" width="100%" height="26" preserveAspectRatio="none"><path d="M0.0 5.0 L12.9 5.0 L25.7 5.0 L38.6 14.0 L51.4 14.0 L64.3 14.0 L77.1 23.0 L90.0 23.0" fill="none" stroke="#12B76A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
+      <td><span class="vd" style="background:#FDF2DC;color:#9A6A0C"><b><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></b>Watch</span></td>
+    </tr>
+    </table>
+    <div class="tfoot"><span>Showing 8 of 42</span><span class="pg"><b>1</b><span>2</span><span>3</span><span>…</span><span>6</span></span></div>
+    <div class="bulk"><b>2 selected</b><span class="bb">🏷 Add tag</span><span class="bb">Compare</span><span class="bb">Pause</span><span class="bb ai">✦ Ask AI about these</span><span class="x">×</span></div>
+  </div>
+
+  <div class="card tagcard">
+    <div class="ch"><h3>Tags</h3><span class="sub" style="margin:0">Group campaigns your own way: a product, a season, a team</span></div>
+    <div class="tagrow">
+      <span class="tagbig" style="--c:#12B76A"><i></i>Sea View<small>9 campaigns</small></span><span class="tagbig" style="--c:#2ED3B7"><i></i>Launch<small>6 campaigns</small></span><span class="tagbig" style="--c:#0E9384"><i></i>Brand<small>4 campaigns</small></span><span class="tagbig" style="--c:#F3B547"><i></i>Ramadan<small>7 campaigns</small></span><span class="tagbig" style="--c:#3B9EEB"><i></i>Offices<small>3 campaigns</small></span>
+      <span class="addtag">+ New tag</span>
+    </div>
+  </div>
+  <div class="ex">Design concept · example data</div>
+</main>
+</body></html>
